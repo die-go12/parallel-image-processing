@@ -179,16 +179,44 @@ python generar_graficos.py        # genera resultados/graficos/*.png
 
 ## 9. Ejecución con Docker
 
+La imagen está publicada en Docker Hub, lista para descargar y ejecutar en
+cualquier máquina Linux.
+
+### Descargar la imagen publicada
 ```bash
-# Construir la imagen
-docker build -t parallel-image-processing .
-
-# Ejecutar en GPU (máquina con NVIDIA)
-docker run --rm --gpus all parallel-image-processing main.py --cuda imagenes_prueba/color_4k.jpg
-
-# Ejecutar en CPU secuencial (cualquier máquina)
-docker run --rm parallel-image-processing main.py --seq imagenes_prueba/color_1080p.jpg
+docker pull diego12125/parallel-image-processing:latest
 ```
+
+### (Alternativa) Construir la imagen localmente
+```bash
+docker build -t diego12125/parallel-image-processing .
+```
+
+### Ejecutar las tres modalidades
+```bash
+# Secuencial (cualquier máquina)
+docker run --rm diego12125/parallel-image-processing \
+    main.py --seq imagenes_prueba/color_4k.jpg
+
+# MPI con 4 procesos (se sobreescribe el entrypoint a mpiexec)
+docker run --rm --entrypoint mpiexec diego12125/parallel-image-processing \
+    -n 4 python main.py --mpi imagenes_prueba/color_4k.jpg
+
+# GPU (requiere máquina con GPU NVIDIA y el flag --gpus all)
+docker run --rm --gpus all diego12125/parallel-image-processing \
+    main.py --cuda imagenes_prueba/color_4k.jpg
+```
+
+### Comparación completa (las 3 modalidades en todos los tamaños)
+```bash
+# El volumen -v conserva el CSV y los gráficos en el host
+docker run --rm --gpus all -v "$(pwd)/resultados:/app/resultados" \
+    diego12125/parallel-image-processing evaluar_rendimiento.py
+```
+
+> **Nota para Windows:** en CMD, reemplaza `$(pwd)` por `%cd%`. El resto de los
+> comandos es idéntico.
+
 
 ---
 
