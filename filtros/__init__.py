@@ -1,0 +1,1 @@
+# Paquete de filtros: escala de grises, desenfoque y deteccion de bordes

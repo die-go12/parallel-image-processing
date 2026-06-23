@@ -1,0 +1,22 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# ── Entornos virtuales ──
+venv/
+.venv/
+env/
+
+# ── Imagenes generadas ──
+imagenes_prueba/color_*.jpg
+
+# ── Resultados generados (salidas de filtros, CSV y graficos) ──
+resultados/
+
+# ── Sistema operativo / editores ──
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

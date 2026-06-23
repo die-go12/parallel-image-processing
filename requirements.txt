@@ -1,0 +1,20 @@
+# ─────────────────────────────────────────────
+# Dependencias de Python del proyecto
+# Computacion Paralela y Distribuida - Procesamiento de imagenes
+# ─────────────────────────────────────────────
+
+# Nucleo numerico y de imagenes
+numpy
+pillow
+
+# Paralelismo distribuido en CPU (interfaz MPI para Python)
+mpi4py
+
+# Analisis y generacion de graficos comparativos
+matplotlib
+pandas
+
+# Aceleracion en GPU con CUDA.
+# Requiere una GPU NVIDIA con CUDA 12.x instalado en el host.
+# Comentar esta linea si se ejecuta en una maquina SIN GPU.
+cupy-cuda12x
